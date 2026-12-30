@@ -59,6 +59,13 @@ public class MainMenuFragment extends Fragment {
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
+        // лише збірка EnderVisual: без вибору версії, редактора й чужих збірок
+        mVersionSpinner.setOnClickListener(null);
+        mVersionSpinner.setClickable(false);
+        mVersionSpinner.setCompoundDrawablesRelative(mVersionSpinner.getCompoundDrawablesRelative()[0], null, null, null);
+        mEditProfileButton.setVisibility(View.GONE);
+        view.findViewById(R.id.modpacks_button).setVisibility(View.GONE);
+
         mNewsButton.setOnClickListener(v -> openCatalog("mod"));
         mDiscordButton.setOnClickListener(v -> openCatalog("resourcepack"));
         view.findViewById(R.id.shaders_button).setOnClickListener(v -> openCatalog("shader"));
