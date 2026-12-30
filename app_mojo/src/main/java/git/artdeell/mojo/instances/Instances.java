@@ -140,10 +140,8 @@ public class Instances {
      * Create a new instance intended for first-time launcher users.
      */
     private static void createFirstTimeInstance() throws IOException {
-        internalCreateInstance((instance)-> {
-            instance.sharedData = true;
-            instance.versionId = "1.21.4";
-        }, null);
+        // EnderVisual: перша збірка одразу з модом, порожньої гри не створюємо
+        git.artdeell.mojo.ender.EnderPack.install(git.artdeell.mojo.contextexecutor.ContextExecutor.getApplication());
     }
 
     /**

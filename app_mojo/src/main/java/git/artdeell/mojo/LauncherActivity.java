@@ -101,6 +101,10 @@ public class LauncherActivity extends BaseActivity {
 
     private final ExtraListener<Boolean> mLaunchGameListener = (key, value) -> {
         if(!ProgressLayout.ensureNoOngoingTasks(this)) return false;
+        if(git.artdeell.mojo.ender.EnderPack.isRunning()) {
+            Toast.makeText(this, R.string.ev_wait, Toast.LENGTH_LONG).show();
+            return false;
+        }
 
         Instance selectedInstance = Instances.loadSelectedInstance();
 

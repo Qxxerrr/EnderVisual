@@ -6,6 +6,8 @@ import android.graphics.BitmapFactory;
 import android.util.Log;
 
 import org.apache.commons.io.IOUtils;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;
@@ -18,15 +20,24 @@ import git.artdeell.mojo.extra.ExtraConstants;
 import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.instances.Instances;
-import git.artdeell.mojo.modding.modpacks.api.ModrinthApi;
 import git.artdeell.mojo.prefs.LauncherPreferences;
+import git.artdeell.mojo.utils.FileUtils;
 import git.artdeell.mojo.utils.ZipUtils;
 
-/** Ставить вбудовану збірку EnderVisual під час першого запуску й оновлює мод, коли вийшла нова версія лаунчера. */
+/**
+ * Збірка EnderVisual лежить просто в APK і ставиться без інтернету: профіль Fabric, мод, налаштування.
+ * Порожнього Minecraft без мода лаунчер сам не створює.
+ */
 public class EnderPack {
     private static final String NAME = "EnderVisual";
     private static final String KEY = "enderPack";
-    private static boolean sRunning = false;
+    private static final Object LOCK = new Object();
+    private static volatile boolean sRunning = false;
+
+    /** Чи ще ставиться збірка: грати зарано. */
+    public static boolean isRunning() {
+        return sRunning;
+    }
 
     public static void ensure(Context context) {
         if(sRunning) return;
@@ -44,28 +55,59 @@ public class EnderPack {
         });
     }
 
-    private static void install(Context app) throws IOException {
-        String version;
-        try (InputStream in = app.getAssets().open("endervisual.txt")) {
-            version = IOUtils.toString(in, "UTF-8").trim();
-        }
-        Instance instance = find();
-        if(instance != null && version.equals(LauncherPreferences.DEFAULT_PREF.getString(KEY, ""))) return;
-        File pack = new File(Tools.DIR_CACHE, "endervisual.mrpack");
-        Tools.copyAssetFile(app.getAssets(), "endervisual.mrpack", pack, true);
-        if(instance == null) {
-            new ModrinthApi().installLocalModpack(NAME, pack, null);
-            instance = find();
-            if(instance != null) icon(app, instance);
-        } else {
-            // мод оновлюємо, а налаштування гравця не чіпаємо
+    public static void install(Context app) throws IOException {
+        synchronized (LOCK) {
+            String version;
+            try (InputStream in = app.getAssets().open("endervisual.txt")) {
+                version = IOUtils.toString(in, "UTF-8").trim();
+            }
+            Instance instance = find();
+            boolean ready = instance != null && Tools.isValidString(instance.versionId);
+            if(ready && version.equals(LauncherPreferences.DEFAULT_PREF.getString(KEY, ""))) return;
+
+            String loader = loader(app);
+            File pack = new File(Tools.DIR_CACHE, "endervisual.mrpack");
+            Tools.copyAssetFile(app.getAssets(), "endervisual.mrpack", pack, true);
+            // після перерваного встановлення збірка є, але без версії: ставимо в неї все заново
+            boolean fresh = instance == null;
+            if(fresh) instance = Instances.createInstance(i -> i.name = NAME, NAME);
             try (ZipFile zip = new ZipFile(pack)) {
-                ZipUtils.zipExtract(zip, "overrides/mods/", new File(instance.getGameDirectory(), "mods"));
+                if(ready) {
+                    // мод оновлюємо, а налаштування гравця не чіпаємо
+                    ZipUtils.zipExtract(zip, "overrides/mods/", new File(instance.getGameDirectory(), "mods"));
+                } else {
+                    ZipUtils.zipExtract(zip, "overrides/", instance.getGameDirectory());
+                    instance.versionId = loader;
+                    instance.write();
+                    icon(app, instance);
+                    Instances.setSelectedInstance(instance);
+                }
+            } catch (IOException e) {
+                if(fresh) Instances.removeInstance(instance);
+                throw e;
             }
             if(!pack.delete()) Log.i(NAME, "Pack is still in the cache");
+            LauncherPreferences.DEFAULT_PREF.edit().putString(KEY, version).apply();
+            ExtraCore.setValue(ExtraConstants.REFRESH_VERSION_SPINNER, null);
         }
-        LauncherPreferences.DEFAULT_PREF.edit().putString(KEY, version).apply();
-        ExtraCore.setValue(ExtraConstants.REFRESH_VERSION_SPINNER, null);
+    }
+
+    /** Профіль Fabric з APK, щоб не чекати на його сайт. @return назва версії */
+    private static String loader(Context app) throws IOException {
+        String json;
+        try (InputStream in = app.getAssets().open("fabric.json")) {
+            json = IOUtils.toString(in, "UTF-8");
+        }
+        try {
+            String id = new JSONObject(json).getString("id");
+            File dir = new File(Tools.DIR_HOME_VERSION, id);
+            FileUtils.ensureDirectory(dir);
+            File file = new File(dir, id + ".json");
+            if(!file.exists()) Tools.write(file, json);
+            return id;
+        } catch (JSONException e) {
+            throw new IOException(e);
+        }
     }
 
     private static void icon(Context app, Instance instance) throws IOException {

@@ -25,6 +25,10 @@ jobs:
           workflow_conclusion: success
           name: output-aar
           path: app_mojo/libs
+      - name: Fabric profile
+        run: |
+          curl -fsSL --retry 5 https://meta.fabricmc.net/v2/versions/loader/1.21.4/0.16.10/profile/json -o app_mojo/src/main/assets/fabric.json
+          python3 -c "import json;print(json.load(open('app_mojo/src/main/assets/fabric.json'))['id'])"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
