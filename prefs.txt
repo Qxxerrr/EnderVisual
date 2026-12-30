@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="defaultRuntime">Internal</string>
+    <string name="enderPack">60af02239d211f99f1f9da8f60edd52c4dd1dad9</string>
+    <string name="currentInstance">EnderVisual-ad20e4b0-3081-4192-bbd9-6724fde8913d</string>
+    <boolean name="enderF3" value="true" />
+<int name="resolutionRatio" value="100" /><string name="renderer">opengles2</string></map>
