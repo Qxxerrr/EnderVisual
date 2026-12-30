@@ -1,0 +1,55 @@
+12-30 14:09:12.659  3984  3984 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 14:09:12.678  3984  3984 I AndroidRuntime: Using default boot image
+12-30 14:09:12.678  3984  3984 I AndroidRuntime: Leaving lock profiling enabled
+12-30 14:09:12.829   915   989 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-30 14:09:12.997  3984  3984 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-30 14:09:13.454  1182  1876 I OpenGLRenderer: Davey! duration=1194ms; Flags=0, FrameTimelineVsyncId=5728, IntendedVsync=59137770264, Vsync=59137770264, InputEventId=0, HandleInputStart=59144638931, AnimationStart=59144640023, PerformTraversalsStart=59144640423, DrawStart=59146292849, FrameDeadline=59154436930, FrameInterval=59144634252, FrameStartTime=16666665, SyncQueued=59147420244, SyncStart=59147466861, IssueDrawCommandsStart=59154245258, SwapBuffers=60088761120, FrameCompleted=60332757857, DequeueBufferDuration=4057, QueueBufferDuration=307344, GpuCompleted=60332757857, SwapBuffersCompleted=60321143489, DisplayPresentTime=0, CommandSubmissionCompleted=60088761120, 
+12-30 14:09:13.782  3984  3984 I AndroidRuntime: VM exiting with result code 0.
+12-30 14:09:16.586  4049  4049 W OpenGLRenderer: Unknown dataspace 0
+12-30 14:09:17.157  4049  4126 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-30 14:09:19.553  4049  4066 I OpenGLRenderer: Davey! duration=2799ms; Flags=1, FrameTimelineVsyncId=6112, IntendedVsync=63671097867, Vsync=63804431195, InputEventId=0, HandleInputStart=63817968868, AnimationStart=63817974699, PerformTraversalsStart=63817978897, DrawStart=64287480044, FrameDeadline=63687764533, FrameInterval=63817692802, FrameStartTime=16666666, SyncQueued=64306828655, SyncStart=64307173519, IssueDrawCommandsStart=64312771422, SwapBuffers=66172880374, FrameCompleted=66471312938, DequeueBufferDuration=3035, QueueBufferDuration=228596, GpuCompleted=66471312938, SwapBuffersCompleted=66449995791, DisplayPresentTime=0, CommandSubmissionCompleted=66172880374, 
+12-30 14:09:19.819  4049  4066 I OpenGLRenderer: Davey! duration=2739ms; Flags=0, FrameTimelineVsyncId=6142, IntendedVsync=63854431193, Vsync=66454431089, InputEventId=0, HandleInputStart=66457112394, AnimationStart=66457115861, PerformTraversalsStart=66458974080, DrawStart=66478703592, FrameDeadline=66504431087, FrameInterval=66456424950, FrameStartTime=16666666, SyncQueued=66481551961, SyncStart=66481711940, IssueDrawCommandsStart=66491465293, SwapBuffers=66495262874, FrameCompleted=66594117066, DequeueBufferDuration=3065, QueueBufferDuration=131596, GpuCompleted=66594117066, SwapBuffersCompleted=66585924868, DisplayPresentTime=0, CommandSubmissionCompleted=66495262874, 
+12-30 14:09:21.232  1613  2806 I NnApiDriverManager: Registering application with GPU 'Android Emulator OpenGL ES Translator (Google SwiftShader)' by 'Google (Google Inc.)' [CONTEXT service_id=301 ]
+12-30 14:09:22.601   915  1877 I OpenGLRenderer: Davey! duration=938ms; Flags=1, FrameTimelineVsyncId=6607, IntendedVsync=68571097671, Vsync=68837764327, InputEventId=0, HandleInputStart=68853757639, AnimationStart=68853758530, PerformTraversalsStart=68853780762, DrawStart=68958957423, FrameDeadline=68587764337, FrameInterval=68853599854, FrameStartTime=16666666, SyncQueued=68961412216, SyncStart=68963868317, IssueDrawCommandsStart=68964497832, SwapBuffers=69281634577, FrameCompleted=69512044699, DequeueBufferDuration=3066, QueueBufferDuration=280884, GpuCompleted=69511976692, SwapBuffersCompleted=69512044699, DisplayPresentTime=8237209498262858050, CommandSubmissionCompleted=69281634577, 
+12-30 14:09:30.114  1613  2806 I NnApiDriverManager: Registering application with GPU 'Android Emulator OpenGL ES Translator (Google SwiftShader)' by 'Google (Google Inc.)' [CONTEXT service_id=301 ]
+12-30 14:10:01.631  5591  5691 I NnApiDriverManager: Registering application with GPU 'Android Emulator OpenGL ES Translator (Google SwiftShader)' by 'Google (Google Inc.)' [CONTEXT service_id=301 ]
+12-30 14:10:09.603  5591  5826 I NnApiDriverManager: Registering application with GPU 'Android Emulator OpenGL ES Translator (Google SwiftShader)' by 'Google (Google Inc.)' [CONTEXT service_id=301 ]
+12-30 14:10:30.035  6080  6080 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 14:10:30.044  6080  6080 I AndroidRuntime: Using default boot image
+12-30 14:10:30.044  6080  6080 I AndroidRuntime: Leaving lock profiling enabled
+12-30 14:10:30.176  6080  6080 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-30 14:10:30.230  6080  6080 I AndroidRuntime: VM exiting with result code 0.
+12-30 14:10:31.296  6098  6098 W OpenGLRenderer: Unknown dataspace 0
+12-30 14:10:31.461  6098  6118 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-30 14:10:32.560  6098  6112 I OpenGLRenderer: Davey! duration=1221ms; Flags=1, FrameTimelineVsyncId=8126, IntendedVsync=138237761551, Vsync=138237761551, InputEventId=0, HandleInputStart=138238235409, AnimationStart=138238240088, PerformTraversalsStart=138238243444, DrawStart=138450674455, FrameDeadline=138254428217, FrameInterval=138238207887, FrameStartTime=16666666, SyncQueued=138460290371, SyncStart=138460659016, IssueDrawCommandsStart=138461330770, SwapBuffers=139265581906, FrameCompleted=139459178662, DequeueBufferDuration=3938, QueueBufferDuration=289571, GpuCompleted=139459178662, SwapBuffersCompleted=139451562907, DisplayPresentTime=0, CommandSubmissionCompleted=139265581906, 
+12-30 14:10:32.779  6098  6130 I OpenGLRenderer: Davey! duration=1383ms; Flags=0, FrameTimelineVsyncId=8141, IntendedVsync=138271094883, Vsync=139454428169, InputEventId=0, HandleInputStart=139462059799, AnimationStart=139462065239, PerformTraversalsStart=139463149834, DrawStart=139463481413, FrameDeadline=139487761501, FrameInterval=139456220374, FrameStartTime=16666666, SyncQueued=139466139627, SyncStart=139466166477, IssueDrawCommandsStart=139486998318, SwapBuffers=139492253430, FrameCompleted=139654697074, DequeueBufferDuration=2776, QueueBufferDuration=138659, GpuCompleted=139654697074, SwapBuffersCompleted=139638891624, DisplayPresentTime=0, CommandSubmissionCompleted=139492253430, 
+12-30 14:10:42.358  6174  6174 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 14:10:42.363  6174  6174 I AndroidRuntime: Using default boot image
+12-30 14:10:42.363  6174  6174 I AndroidRuntime: Leaving lock profiling enabled
+12-30 14:10:42.487  6174  6174 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 14:10:43.565  6174  6174 D AndroidRuntime: Shutting down VM
+12-30 14:10:47.490  6198  6198 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 14:10:47.494  6198  6198 I AndroidRuntime: Using default boot image
+12-30 14:10:47.494  6198  6198 I AndroidRuntime: Leaving lock profiling enabled
+12-30 14:10:47.575  6198  6198 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 14:10:48.595  6198  6198 D AndroidRuntime: Shutting down VM
+12-30 14:10:51.731  6229  6229 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 14:10:51.738  6229  6229 I AndroidRuntime: Using default boot image
+12-30 14:10:51.738  6229  6229 I AndroidRuntime: Leaving lock profiling enabled
+12-30 14:10:51.825  6229  6229 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 14:10:52.861  6229  6229 D AndroidRuntime: Shutting down VM
+12-30 14:11:00.174  6251  6251 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 14:11:00.178  6251  6251 I AndroidRuntime: Using default boot image
+12-30 14:11:00.178  6251  6251 I AndroidRuntime: Leaving lock profiling enabled
+12-30 14:11:00.277  6251  6251 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 14:11:01.309  6251  6251 D AndroidRuntime: Shutting down VM
+12-30 14:11:01.979  5591  6280 I NnApiDriverManager: Registering application with GPU 'Android Emulator OpenGL ES Translator (Google SwiftShader)' by 'Google (Google Inc.)' [CONTEXT service_id=301 ]
+12-30 14:17:34.551  7135  7164 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-30 14:17:34.596  7135  7164 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-30 14:17:34.815  7135  7164 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-30 14:17:35.004  7135  7135 W OpenGLRenderer: Unknown dataspace 0
+12-30 14:17:35.012  7135  7184 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-30 14:17:35.150  1945  3160 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-30 14:17:36.092  6098  6113 I OpenGLRenderer: Davey! duration=713ms; Flags=0, FrameTimelineVsyncId=9963, IntendedVsync=562137744595, Vsync=562621077909, InputEventId=0, HandleInputStart=562625896992, AnimationStart=562625900629, PerformTraversalsStart=562626518042, DrawStart=562683736679, FrameDeadline=562654411241, FrameInterval=562625677914, FrameStartTime=16666666, SyncQueued=562684221916, SyncStart=562771265275, IssueDrawCommandsStart=562780051292, SwapBuffers=562930264031, FrameCompleted=562938115110, DequeueBufferDuration=2485, QueueBufferDuration=106429, GpuCompleted=562938115110, SwapBuffersCompleted=562934207976, DisplayPresentTime=90353476134567938, CommandSubmissionCompleted=562930264031, 
+12-30 14:17:37.565  7135  7167 I OpenGLRenderer: Davey! duration=1918ms; Flags=1, FrameTimelineVsyncId=10084, IntendedVsync=562321077921, Vsync=562321077921, InputEventId=0, HandleInputStart=562326801750, AnimationStart=562326802331, PerformTraversalsStart=562326805988, DrawStart=562349344120, FrameDeadline=562337744587, FrameInterval=562326798174, FrameStartTime=16666666, SyncQueued=562353322659, SyncStart=562490466339, IssueDrawCommandsStart=562492462836, SwapBuffers=564112740291, FrameCompleted=564376650799, DequeueBufferDuration=3187, QueueBufferDuration=165179, GpuCompleted=564376650799, SwapBuffersCompleted=564364114645, DisplayPresentTime=0, CommandSubmissionCompleted=564112740291, 
+12-30 14:17:37.823  7135  7164 E OpenGLRenderer: Unable to match the desired swap behavior.
