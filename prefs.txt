@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="defaultRuntime">Internal</string>
+    <string name="enderPack">92d2434b8b8b4e5a91def6be4e21a13ab6c1bf49</string>
+    <string name="currentInstance">EnderVisual-6cc8dd3b-ef3c-4a88-b10a-f911420cdf3f</string>
+<string name="renderer">opengles3_ltw</string></map>
