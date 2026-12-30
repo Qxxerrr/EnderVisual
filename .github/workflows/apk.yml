@@ -43,7 +43,10 @@ jobs:
       - name: Build
         run: gradle :app_mojo:assembleFullDebug --stacktrace
 
-      - uses: actions/upload-artifact@v4
+      - name: One APK
+        run: mkdir -p out && cp app_mojo/build/outputs/apk/full/debug/*.apk out/EnderVisual.apk
+      - uses: actions/upload-artifact@v7
         with:
-          name: EnderVisual-apk
-          path: app_mojo/build/outputs/apk/full/debug/*.apk
+          path: out/EnderVisual.apk
+          archive: false
+          if-no-files-found: error
