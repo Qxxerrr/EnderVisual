@@ -52,9 +52,9 @@ taps() { adb shell input tap $1 $2; sleep "$3"; }
 size=$(python3 -c "from struct import unpack;d=open('look/11-menu.png','rb').read(24);print(*unpack('>II',d[16:24]))"); echo "size $size"
 # значок «Одиночная игра» і «Создать новый мир» у частках екрана
 W=${size% *}; H=${size#* }
-taps $((W*342/1000)) $((H*889/1000)) 12; shot 12-single 1
+taps $((W*380/1000)) $((H*875/1000)) 12; shot 12-single 1
 # двічі режим гри: виживання -> хардкор -> творчість, тоді дозволені команди
-taps $((W*50/100)) $((H*345/1000)) 1; taps $((W*50/100)) $((H*345/1000)) 1; shot 12-mode 1
+taps $((W*50/100)) $((H*318/1000)) 1; taps $((W*50/100)) $((H*318/1000)) 1; shot 12-mode 1
 taps $((W*39/100)) $((H*94/100)) 75; shot 13-world 1
 say() { adb shell input keyevent 48; sleep 2; adb shell input text "$1"; sleep 1; adb shell input keyevent 66; sleep 5; }
 adb shell input swipe $((W*70/100)) $((H*40/100)) $((W*70/100)) $((H*75/100)) 800; shot 14-ground 4
