@@ -9,13 +9,21 @@
         <item name="android:navigationBarColor">@color/background_app</item>
         <item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Material</item>
         <item name="android:textSize">@dimen/_12ssp</item>
-        <item name="dialogCornerRadius">0dp</item>
+        <item name="dialogCornerRadius">14dp</item>
         <item name="android:seekBarStyle">@style/MojoLauncher.SeekBar</item>
         <item name="seekBarStyle">@style/MojoLauncher.SeekBar</item>
         <item name="android:switchStyle">@style/MojoLauncher.Switch</item>
         <item name="switchStyle">@style/MojoLauncher.Switch</item>
         <item name="buttonStyle">@style/MojoLauncher.Button</item>
         <item name="android:buttonStyleToggle">@style/MojoLauncher.Button.Toggle</item>
+        <item name="colorAccent">@color/minebutton_color</item>
+        <item name="colorControlActivated">@color/minebutton_color</item>
+        <item name="colorBackgroundFloating">#231D2C</item>
+        <item name="android:colorBackground">@color/background_app</item>
+        <item name="android:textColorPrimary">@color/primary_text</item>
+        <item name="android:textColorSecondary">@color/secondary_text</item>
+        <item name="fontFamily">@font/ev_medium</item>
+        <item name="android:fontFamily">@font/ev_medium</item>
     </style>
 
     <style name="MojoLauncher.AppTheme" parent="MojoLauncher"/>
@@ -70,5 +78,34 @@
         <item name="android:id">@id/dimension_tracker</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">match_parent</item>
+    </style>
+    <style name="Ev"/>
+    <style name="Ev.Item" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/ev_item</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/ev_soft</item>
+        <item name="android:textSize">@dimen/_10ssp</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:drawablePadding">@dimen/_9sdp</item>
+        <item name="android:paddingStart">@dimen/_9sdp</item>
+        <item name="android:paddingEnd">@dimen/_4sdp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/_28sdp</item>
+    </style>
+    <style name="Ev.Card" parent="Ev.Item">
+        <item name="android:background">@drawable/ev_card</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:textSize">@dimen/_11ssp</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">@dimen/_38sdp</item>
     </style>
 </resources>

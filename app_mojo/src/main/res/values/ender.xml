@@ -9,4 +9,14 @@
     <string name="ev_shader_hint">%1$s is installed. Shaders also need the Iris mod</string>
     <string name="ev_no_version">No files for Minecraft %1$s</string>
     <string name="ev_based">Based on MojoLauncher and PojavLauncher, LGPL-3.0</string>
+    <string name="ev_controls">Controls</string>
+    <string name="ev_folder">Game folder</string>
+    <string name="ev_logs">Send logs</string>
+    <string name="ev_jar">Install .jar</string>
+    <string name="ev_play">Play</string>
+    <string name="ev_edit">Instance settings</string>
+    <string name="ev_settings">Settings</string>
+    <string name="ev_hint">Visuals menu in game: the EV button</string>
+    <string name="ev_hold">Break blocks by holding the screen</string>
+    <string name="ev_hold_info">Off: hold the attack button to break blocks</string>
 </resources>

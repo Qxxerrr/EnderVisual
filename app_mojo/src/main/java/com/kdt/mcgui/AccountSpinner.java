@@ -127,7 +127,8 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
         setOnItemSelectedListener(this);
         reload();
 
-        setBackgroundColor(getResources().getColor(R.color.background_status_bar));
+        setBackgroundResource(R.drawable.ev_card);
+        setPadding(0, 0, 0, 0);
         mLoginBarPaint.setColor(getResources().getColor(R.color.minebutton_color));
         mLoginBarPaint.setStrokeWidth(getResources().getDimensionPixelOffset(R.dimen._2sdp));
         mLoginStepAnimator.addUpdateListener(this);
@@ -193,6 +194,7 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
         super.onDraw(canvas);
+        if(mLoginStep >= mMaxSteps && mLoginBarPaint.getColor() != Color.RED) return;
         float bottom = getHeight() - mLoginBarPaint.getStrokeWidth()/2;
         float lineFillPercent = (mLoginStep / mMaxSteps);
         canvas.drawLine(0, bottom, lineFillPercent * getWidth(), bottom, mLoginBarPaint);
@@ -277,6 +279,7 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
         public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
             if(convertView == null) {
                 convertView = mInflater.inflate(R.layout.item_account, parent, false);
+                convertView.getLayoutParams().height = ViewGroup.LayoutParams.MATCH_PARENT;
             }
             populateView(convertView, position, false);
             return convertView;

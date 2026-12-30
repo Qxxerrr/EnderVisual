@@ -7,4 +7,5 @@
         android:right="@dimen/_2sdp"
         android:top="@dimen/_2sdp" />
     <solid android:color="@color/background_status_bar"/>
+    <corners android:radius="8dp"/>
 </shape>

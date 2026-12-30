@@ -3,16 +3,23 @@
     <color name="control_button_color">#4CC4C4C4</color>
     <color name="control_button_pressed_color">#4D000000</color>
 
-    <color name="minebutton_color">#b57bff</color>
-    <color name="minebutton_secondary">#38264f</color>
-    <color name="background_app">#130d1d</color>
+    <color name="minebutton_color">#b18be6</color>
+    <color name="minebutton_secondary">#382f46</color>
+    <color name="background_app">#131018</color>
     <color name="divider">@color/background_overlay</color>
-    <color name="background_overlay">#35254d</color>
-    <color name="background_status_bar">#241637</color>
-    <color name="background_bottom_bar">#241637</color>
+    <color name="background_overlay">#2c2537</color>
+    <color name="background_status_bar">#1b1623</color>
+    <color name="background_bottom_bar">#1b1623</color>
     <color name="icon_outline_color">#FFFFFF</color>
 
-    <color name="primary_text">#FFFFFF</color>
-    <color name="secondary_text">#B3A4CA</color>
+    <color name="primary_text">#e3dfe8</color>
+    <color name="secondary_text">#9a95a0</color>
 
+    <color name="ev_glass">#D6231D2C</color>
+    <color name="ev_cell">#992c2537</color>
+    <color name="ev_deep">#8C131018</color>
+    <color name="ev_line">#1CC9A8FF</color>
+    <color name="ev_line_strong">#36C9A8FF</color>
+    <color name="ev_soft">#c3bec9</color>
+    <color name="ev_ink">#160e22</color>
 </resources>

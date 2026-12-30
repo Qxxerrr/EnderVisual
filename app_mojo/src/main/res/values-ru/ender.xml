@@ -9,4 +9,14 @@
     <string name="ev_shader_hint">%1$s установлен. Для шейдеров нужен ещё мод Iris</string>
     <string name="ev_no_version">Нет файлов для Minecraft %1$s</string>
     <string name="ev_based">На основе MojoLauncher и PojavLauncher, LGPL-3.0</string>
+    <string name="ev_controls">Управление</string>
+    <string name="ev_folder">Папка игры</string>
+    <string name="ev_logs">Отправить логи</string>
+    <string name="ev_jar">Установить .jar</string>
+    <string name="ev_play">Играть</string>
+    <string name="ev_edit">Настройки сборки</string>
+    <string name="ev_settings">Настройки</string>
+    <string name="ev_hint">Меню визуалов в игре: кнопка EV</string>
+    <string name="ev_hold">Ломать блоки удержанием экрана</string>
+    <string name="ev_hold_info">Если выключено, блоки ломает только кнопка удара</string>
 </resources>
