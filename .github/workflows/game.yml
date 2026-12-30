@@ -14,7 +14,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        renderer: [opengles2, opengles3_ltw]
+        include:
+          - {name: bright, renderer: opengles2, modules: 'fullbright'}
+          - {name: aurora, renderer: opengles2, modules: 'peak'}
+          - {name: both, renderer: opengles2, modules: 'peak fullbright'}
+          - {name: season, renderer: opengles2, modules: 'peak season keystrokes ambient'}
+          - {name: ltw, renderer: opengles3_ltw, modules: 'peak fullbright'}
+          - {name: sodium, renderer: opengles3_ltw, modules: 'peak', mods: 'sodium'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,6 +47,8 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         env:
           EV_RENDERER: ${{ matrix.renderer }}
+          EV_MODULES: ${{ matrix.modules }}
+          EV_MODS: ${{ matrix.mods }}
         with:
           api-level: 34
           arch: x86_64
@@ -55,6 +63,6 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/out && cp -r look/. /tmp/out/ 2>/dev/null || true
-          cd /tmp/out && git init -q -b "game-${{ matrix.renderer }}" && git add -A
+          cd /tmp/out && git init -q -b "game-${{ matrix.name }}" && git add -A
           git -c user.name=look -c user.email=look@localhost commit -qm "Game ${GITHUB_SHA}" --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "game-${{ matrix.renderer }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "game-${{ matrix.name }}"

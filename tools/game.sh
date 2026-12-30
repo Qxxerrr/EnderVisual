@@ -26,6 +26,20 @@ adb shell monkey -p $P -c android.intent.category.LAUNCHER 1
 sleep 75
 adb shell am force-stop $P
 adb shell "run-as $P sh -c 'sed -i \"s#</map>#<string name=\\\"renderer\\\">$EV_RENDERER</string></map>#\" shared_prefs/${P}_preferences.xml; cat shared_prefs/${P}_preferences.xml'" > look/prefs.txt 2>&1
+G=$(adb shell "ls -d $D/instances/EnderVisual*" | tr -d '\r')
+adb pull "$G/config/nustr.json" nustr.json
+python3 - <<'PY'
+import json,os
+j=json.load(open('nustr.json')); m=j['modules']
+for k in os.environ.get('EV_MODULES','').split(): m.setdefault(k,{})['enabled']=True
+if 'peak' in m: m['peak']['style']='aurora'
+json.dump(j,open('nustr.json','w'))
+PY
+adb push nustr.json "$G/config/nustr.json"
+for x in $EV_MODS; do
+  u=$(curl -sG "https://api.modrinth.com/v2/project/$x/version" --data-urlencode 'loaders=["fabric"]' --data-urlencode 'game_versions=["1.21.4"]' | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['files'][0]['url'])")
+  curl -sLo "$x.jar" "$u"; adb push "$x.jar" "$G/mods/$x.jar"
+done
 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1; sleep 12
 tap 01 button_local_authentication; sleep 3
 tap 02 login_edit_email; adb shell input text EnderTest; adb shell input keyevent 111; sleep 2
@@ -39,7 +53,7 @@ size=$(python3 -c "from struct import unpack;d=open('look/11-menu.png','rb').rea
 W=${size% *}; H=${size#* }
 taps $((W*342/1000)) $((H*889/1000)) 12; shot 12-single 1
 # двічі режим гри: виживання -> хардкор -> творчість, тоді дозволені команди
-taps $((W*50/100)) $((H*46/100)) 1; taps $((W*50/100)) $((H*46/100)) 1; shot 12-mode 1
+taps $((W*50/100)) $((H*345/1000)) 1; taps $((W*50/100)) $((H*345/1000)) 1; shot 12-mode 1
 taps $((W*39/100)) $((H*94/100)) 50; shot 13-world 1
 say() { adb shell input keyevent 48; sleep 2; adb shell input text "$1"; sleep 1; adb shell input keyevent 66; sleep 5; }
 adb shell input swipe $((W*70/100)) $((H*40/100)) $((W*70/100)) $((H*75/100)) 800; shot 14-ground 4
