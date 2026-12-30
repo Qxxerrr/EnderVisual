@@ -86,11 +86,14 @@ public class InstanceAdapter extends BaseAdapter {
         else if (Instance.VERSION_LATEST_SNAPSHOT.equalsIgnoreCase(versionName))
             versionName = v.getContext().getString(R.string.profiles_latest_snapshot);
 
+        // fabric-loader-0.16.10-1.21.4 -> 1.21.4 Fabric
+        if(versionName != null) versionName = versionName.replaceAll("^fabric-loader-[^-]+-(.+)$", "$1 Fabric");
+
         if (versionName == null && profileName != null)
             extendedTextView.setText(profileName);
         else if (versionName != null && profileName == null)
             extendedTextView.setText(versionName);
-        else extendedTextView.setText(String.format("%s - %s", profileName, versionName));
+        else extendedTextView.setText(String.format("%s %s", profileName, versionName));
 
         // Set selected background if needed
         if(idx == mSelectionIndex && displaySelection) {

@@ -23,16 +23,18 @@ adb logcat -c
 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1
 shot 01-start 15
 tap 02 setting_button; shot 02-portrait 60
-turn 1
-shot 03-land 5
+turn 1; sleep 5
+tap 03 setting_button; shot 03-land 5
 tap 04 mc_version_spinner; shot 04-versions
 adb shell input keyevent 4; sleep 1
-tap 05 news_button; shot 05-mods 12
-adb shell input keyevent 4; sleep 2
 tap 06 setting_button; shot 06-settings
+tap 09 "Настройки управления"; shot 09-gestures 4
+adb shell input keyevent 4; sleep 1
 adb shell input keyevent 4; sleep 2
 turn 0
-shot 07-back 4
+sleep 4; tap 07 setting_button; shot 07-home 4
+tap 05 news_button; shot 05-mods 12
+adb shell input keyevent 4; sleep 2
 tap 08 play_button; shot 08-play 4
 adb shell run-as $P ls -R files instances 2>/dev/null | head -100 > look/files.txt
 adb shell "ls -R /sdcard/Android/data/$P/files" 2>/dev/null | grep -iE "nustr|fabric|ender|instance|1\.21" | head -60 >> look/files.txt
