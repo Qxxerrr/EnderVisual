@@ -4,6 +4,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.MotionEvent;
 
+import git.artdeell.mojo.CallbackBridge;
 import git.artdeell.mojo.input.mouse.LeftClickGesture;
 import git.artdeell.mojo.input.mouse.RightClickGesture;
 import git.artdeell.mojo.prefs.LauncherPreferences;
@@ -12,11 +13,17 @@ public class InGameEventProcessor extends TouchEventProcessor {
     private final Handler mGestureHandler = new Handler(Looper.getMainLooper());
     private final double mSensitivity;
     private boolean mEventTransitioned = true;
+    // EnderVisual: короткий дотик без руху мод отримує як натискання на HUD
+    private static final int HUD_TAP_SIGN = 5000;
+    private final GameView mView;
+    private float mTapX, mTapY;
+    private boolean mTapValid;
     private final LeftClickGesture mLeftClickGesture = new LeftClickGesture(mGestureHandler);
     private final RightClickGesture mRightClickGesture = new RightClickGesture(mGestureHandler);
 
     public InGameEventProcessor(GameView hostView, double sensitivity) {
         super(hostView);
+        mView = hostView;
         mSensitivity = sensitivity;
     }
 
@@ -24,6 +31,9 @@ public class InGameEventProcessor extends TouchEventProcessor {
     public boolean processTouchEvent(MotionEvent motionEvent) {
         switch (motionEvent.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
+                mTapX = motionEvent.getX();
+                mTapY = motionEvent.getY();
+                mTapValid = true;
                 mTracker.startTracking(motionEvent);
                 if(LauncherPreferences.PREF_DISABLE_GESTURES) break;
                 mEventTransitioned = false;
@@ -41,6 +51,7 @@ public class InGameEventProcessor extends TouchEventProcessor {
                 checkGestures();
                 break;
             case MotionEvent.ACTION_UP:
+                sendHudTap(motionEvent);
             case MotionEvent.ACTION_CANCEL:
                 mTracker.cancelTracking();
                 cancelGestures(false);
@@ -52,6 +63,16 @@ public class InGameEventProcessor extends TouchEventProcessor {
     public void prepareForSwitching() {
         super.prepareForSwitching();
         cancelGestures(true);
+    }
+
+    private void sendHudTap(MotionEvent event) {
+        float slop = mView.getResources().getDisplayMetrics().density * 10;
+        boolean tap = mTapValid && event.getEventTime() - event.getDownTime() < 300
+                && Math.abs(event.getX() - mTapX) < slop && Math.abs(event.getY() - mTapY) < slop;
+        mTapValid = false;
+        if(!tap || mView.getWidth() == 0 || mView.getHeight() == 0) return;
+        int x = Math.round(mTapX * 1000 / mView.getWidth()), y = Math.round(mTapY * 1000 / mView.getHeight());
+        CallbackBridge.sendScroll(HUD_TAP_SIGN + Math.max(0, Math.min(1000, x)), Math.max(0, Math.min(1000, y)));
     }
 
     private void checkGestures() {

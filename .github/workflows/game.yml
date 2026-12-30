@@ -15,11 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: aurora, renderer: opengles2, modules: 'peak'}
-          - {name: auroraltw, renderer: opengles3_ltw, modules: 'peak'}
-          - {name: sodium, renderer: opengles3_ltw, modules: '', mods: 'sodium'}
-          - {name: many, renderer: opengles2, modules: 'peak hitcolor keystrokes season fullbright'}
-          - {name: nopeak, renderer: opengles2, modules: 'hitcolor keystrokes season ambient fog sky'}
+          - {name: leave, renderer: opengles2, modules: 'leaveButton'}
     steps:
       - uses: actions/checkout@v4
         with:

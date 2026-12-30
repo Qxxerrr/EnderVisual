@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory;
 import android.util.Log;
 
 import org.apache.commons.io.IOUtils;
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -46,6 +47,7 @@ public class EnderPack {
         MojoApplication.sExecutorService.execute(() -> {
             try {
                 install(app);
+                addF3(app);
             } catch (Exception e) {
                 Log.e(NAME, "Pack installation failed", e);
                 Tools.showErrorRemote(e);
@@ -90,6 +92,29 @@ public class EnderPack {
             if(!pack.delete()) Log.i(NAME, "Pack is still in the cache");
             LauncherPreferences.DEFAULT_PREF.edit().putString(KEY, version).apply();
             ExtraCore.setValue(ExtraConstants.REFRESH_VERSION_SPINNER, null);
+        }
+    }
+
+    /** Кнопка F3 (координати, день) у вже збереженому керуванні гравця. Решту кнопок не чіпаємо. */
+    private static void addF3(Context app) {
+        if(LauncherPreferences.DEFAULT_PREF.getBoolean("enderF3", false)) return;
+        File file = new File(LauncherPreferences.PREF_DEFAULTCTRL_PATH);
+        if(!file.isFile()) return;
+        try (InputStream in = app.getAssets().open("ender_f3.json")) {
+            JSONObject layout = new JSONObject(Tools.read(file.getAbsolutePath()));
+            JSONArray buttons = layout.getJSONArray("mControlDataList");
+            boolean has = false;
+            for(int i = 0; i < buttons.length(); i++) {
+                JSONArray keys = buttons.getJSONObject(i).optJSONArray("keycodes");
+                for(int k = 0; keys != null && k < keys.length(); k++) has |= keys.optInt(k) == 292;
+            }
+            if(!has) {
+                buttons.put(new JSONObject(IOUtils.toString(in, "UTF-8")));
+                Tools.write(file, layout.toString());
+            }
+            LauncherPreferences.DEFAULT_PREF.edit().putBoolean("enderF3", true).apply();
+        } catch (IOException | JSONException e) {
+            Log.w(NAME, "Can't add the F3 button", e);
         }
     }
 
