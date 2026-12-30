@@ -18,6 +18,7 @@
     <color name="ev_glass">#D6231D2C</color>
     <color name="ev_cell">#992c2537</color>
     <color name="ev_deep">#8C131018</color>
+    <color name="ev_veil">#BF131018</color>
     <color name="ev_line">#1CC9A8FF</color>
     <color name="ev_line_strong">#36C9A8FF</color>
     <color name="ev_soft">#c3bec9</color>

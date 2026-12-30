@@ -212,7 +212,7 @@
     <string name="folder_fragment_create">Створити папку</string>
     <string name="folder_fragment_select">Вибрати папку</string>
     <string name="main_login_done">Вхід виконано</string>
-    <string name="main_add_account">Додати обл. запис</string>
+    <string name="main_add_account">Увійти</string>
     <string name="tasks_ongoing">Завдання виконуються, зачекайте</string>
     <string name="no_saved_accounts">Немає збережених обл. записів</string>
 
