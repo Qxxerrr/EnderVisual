@@ -141,7 +141,7 @@ public class Instances {
      */
     private static void createFirstTimeInstance() throws IOException {
         // EnderVisual: перша збірка одразу з модом, порожньої гри не створюємо
-        git.artdeell.mojo.ender.EnderPack.install(git.artdeell.mojo.contextexecutor.ContextExecutor.getApplication());
+        git.artdeell.mojo.ender.EnderPack.install(git.artdeell.mojo.utils.lifecycle.ContextExecutor.getApplication());
     }
 
     /**
