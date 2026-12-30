@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ev_mods">Mods</string>
+    <string name="ev_packs">Resource packs</string>
+    <string name="ev_shaders">Shaders</string>
+    <string name="ev_modpacks">Modpacks</string>
+    <string name="ev_search">Search</string>
+    <string name="ev_installed">%1$s is installed</string>
+    <string name="ev_shader_hint">%1$s is installed. Shaders also need the Iris mod</string>
+    <string name="ev_no_version">No files for Minecraft %1$s</string>
+    <string name="ev_based">Based on MojoLauncher and PojavLauncher, LGPL-3.0</string>
+</resources>

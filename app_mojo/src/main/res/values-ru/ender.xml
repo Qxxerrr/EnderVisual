@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ev_mods">Моды</string>
+    <string name="ev_packs">Ресурспаки</string>
+    <string name="ev_shaders">Шейдеры</string>
+    <string name="ev_modpacks">Сборки</string>
+    <string name="ev_search">Поиск</string>
+    <string name="ev_installed">%1$s установлен</string>
+    <string name="ev_shader_hint">%1$s установлен. Для шейдеров нужен ещё мод Iris</string>
+    <string name="ev_no_version">Нет файлов для Minecraft %1$s</string>
+    <string name="ev_based">На основе MojoLauncher и PojavLauncher, LGPL-3.0</string>
+</resources>
