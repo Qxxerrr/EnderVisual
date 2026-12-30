@@ -1,0 +1,17 @@
+files:
+profileInstalled
+/sdcard/Android/data/ua.endervisual.launcher.debug/files:
+instances
+/sdcard/Android/data/ua.endervisual.launcher.debug/files/caciocavallo:
+/sdcard/Android/data/ua.endervisual.launcher.debug/files/caciocavallo17:
+/sdcard/Android/data/ua.endervisual.launcher.debug/files/controlmap:
+/sdcard/Android/data/ua.endervisual.launcher.debug/files/instances:
+EnderVisual-c52938f3-17ce-41b1-8e2e-4d4872147126
+/sdcard/Android/data/ua.endervisual.launcher.debug/files/instances/EnderVisual-c52938f3-17ce-41b1-8e2e-4d4872147126:
+mojo_instance.json
+/sdcard/Android/data/ua.endervisual.launcher.debug/files/instances/EnderVisual-c52938f3-17ce-41b1-8e2e-4d4872147126/config:
+nustr.json
+/sdcard/Android/data/ua.endervisual.launcher.debug/files/instances/EnderVisual-c52938f3-17ce-41b1-8e2e-4d4872147126/mods:
+fabric-api-0.119.3+1.21.4.jar
+lithium-fabric-0.15.3+mc1.21.4.jar
+nustr-menu.jar
