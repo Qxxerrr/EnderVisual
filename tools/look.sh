@@ -27,6 +27,8 @@ turn 1; sleep 5
 tap 03 setting_button; shot 03-land 5
 tap 04 mc_version_spinner; shot 04-versions
 adb shell input keyevent 4; sleep 1
+tap 10 mc_version_spinner; sleep 2; tap 10b "Создать новую установку"; sleep 3; tap 10c vanilla_profile; shot 10-new 4
+adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2
 tap 06 setting_button; shot 06-settings
 tap 09 "Настройки управления"; shot 09-gestures 4
 adb shell input keyevent 4; sleep 1

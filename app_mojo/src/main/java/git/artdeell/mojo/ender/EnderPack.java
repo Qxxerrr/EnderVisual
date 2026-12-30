@@ -63,6 +63,7 @@ public class EnderPack {
             }
             Instance instance = find();
             boolean ready = instance != null && Tools.isValidString(instance.versionId);
+            if(ready) rescue(instance);
             if(ready && version.equals(LauncherPreferences.DEFAULT_PREF.getString(KEY, ""))) return;
 
             String loader = loader(app);
@@ -90,6 +91,16 @@ public class EnderPack {
             LauncherPreferences.DEFAULT_PREF.edit().putString(KEY, version).apply();
             ExtraCore.setValue(ExtraConstants.REFRESH_VERSION_SPINNER, null);
         }
+    }
+
+    /** Старі збірки лаунчера вмикали найновішу гру без мода. Один раз повертаємо таких гравців на EnderVisual. */
+    private static void rescue(Instance ender) {
+        if(LauncherPreferences.DEFAULT_PREF.getBoolean("enderRescue", false)) return;
+        LauncherPreferences.DEFAULT_PREF.edit().putBoolean("enderRescue", true).apply();
+        Instance selected = Instances.loadSelectedInstance();
+        if(selected != null && !Instance.VERSION_LATEST_RELEASE.equals(selected.versionId)) return;
+        Instances.setSelectedInstance(ender);
+        ExtraCore.setValue(ExtraConstants.REFRESH_VERSION_SPINNER, null);
     }
 
     /** Профіль Fabric з APK, щоб не чекати на його сайт. @return назва версії */

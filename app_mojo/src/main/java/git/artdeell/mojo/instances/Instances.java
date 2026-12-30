@@ -151,7 +151,8 @@ public class Instances {
     public static Instance createDefaultInstance() throws IOException {
         return createInstance((instance)-> {
             instance.sharedData = true;
-            instance.versionId = Instance.VERSION_LATEST_RELEASE;
+            // найновіша версія гри на телефонах ще не працює як слід, та й мод зроблений під 1.21.4
+            instance.versionId = "1.21.4";
         }, null);
     }
 
@@ -187,6 +188,7 @@ public class Instances {
      */
     public static Instance loadSelectedInstance() {
         File selectedInstanceLocation = selectedInstanceLocation();
+        if(selectedInstanceLocation == null) return null;
         Instance instance = read(selectedInstanceLocation, Instance.class);
         if(instance == null) return null;
         instance.sanitize();
