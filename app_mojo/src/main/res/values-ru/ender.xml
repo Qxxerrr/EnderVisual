@@ -19,4 +19,6 @@
     <string name="ev_hint">Меню визуалов в игре: кнопка EV</string>
     <string name="ev_hold">Ломать блоки удержанием экрана</string>
     <string name="ev_hold_info">Если выключено, блоки ломает только кнопка удара</string>
+    <string name="ev_tap">Ставить блоки касанием экрана</string>
+    <string name="ev_tap_info">Если выключено, блоки ставит только кнопка руки</string>
 </resources>

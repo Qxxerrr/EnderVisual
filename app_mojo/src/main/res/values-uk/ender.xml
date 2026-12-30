@@ -19,4 +19,6 @@
     <string name="ev_hint">Меню візуалів у грі: кнопка EV</string>
     <string name="ev_hold">Ламати блоки утриманням екрана</string>
     <string name="ev_hold_info">Якщо вимкнено, блоки ламає лише кнопка удару</string>
+    <string name="ev_tap">Ставити блоки дотиком до екрана</string>
+    <string name="ev_tap_info">Якщо вимкнено, блоки ставить лише кнопка руки</string>
 </resources>

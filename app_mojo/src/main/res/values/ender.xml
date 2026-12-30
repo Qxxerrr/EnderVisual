@@ -19,4 +19,6 @@
     <string name="ev_hint">Visuals menu in game: the EV button</string>
     <string name="ev_hold">Break blocks by holding the screen</string>
     <string name="ev_hold_info">Off: hold the attack button to break blocks</string>
+    <string name="ev_tap">Place blocks by tapping the screen</string>
+    <string name="ev_tap_info">Off: only the hand button places blocks</string>
 </resources>

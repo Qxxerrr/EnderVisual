@@ -41,6 +41,8 @@ public class LauncherPreferences {
     public static boolean PREF_DISABLE_GESTURES = false;
     /** EnderVisual: утримання екрана натискає удар. Вимкнено, щоб поворот камери не ламав блоки. */
     public static boolean PREF_HOLD_BREAK = false;
+    /** EnderVisual: короткий дотик ставить блок. Вимкнено, для цього є кнопка руки. */
+    public static boolean PREF_TAP_PLACE = false;
     public static boolean PREF_DISABLE_SWAP_HAND = false;
     public static float PREF_MOUSESPEED = 1f;
     public static int PREF_RAM_ALLOCATION;
@@ -98,6 +100,7 @@ public class LauncherPreferences {
         PREF_FORCE_ENGLISH = DEFAULT_PREF.getBoolean("force_english", false);
         PREF_DISABLE_GESTURES = DEFAULT_PREF.getBoolean("disableGestures",false);
         PREF_HOLD_BREAK = DEFAULT_PREF.getBoolean("evHoldBreak", false);
+        PREF_TAP_PLACE = DEFAULT_PREF.getBoolean("evTapPlace", false);
         PREF_DISABLE_SWAP_HAND = DEFAULT_PREF.getBoolean("disableDoubleTap", false);
         PREF_RAM_ALLOCATION = DEFAULT_PREF.getInt("allocation", findBestRAMAllocation(ctx));
         PREF_CUSTOM_JAVA_ARGS = DEFAULT_PREF.getString("javaArgs", "");
