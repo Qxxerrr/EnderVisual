@@ -26,7 +26,6 @@ tap 02 setting_button; shot 02-portrait 60
 turn 1; sleep 5
 tap 03 setting_button; shot 03-land 5
 tap 04 mc_version_spinner; shot 04-versions
-adb shell input keyevent 4; sleep 1
 tap 06 setting_button; shot 06-settings
 tap 09 "Настройки управления"; shot 09-gestures 4
 adb shell input keyevent 4; sleep 1

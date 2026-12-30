@@ -33,6 +33,7 @@ python3 - <<'PY'
 import json,os
 j=json.load(open('nustr.json')); m=j['modules']
 for k in os.environ.get('EV_MODULES','').split(): m.setdefault(k,{})['enabled']=True
+if 'hitRange' in m: m.setdefault('cosmetics',{})['customModelsEnabled']=True
 if 'peak' in m: m['peak']['style']='aurora'
 json.dump(j,open('nustr.json','w'))
 PY
@@ -58,8 +59,9 @@ taps $((W*50/100)) $((H*345/1000)) 1; taps $((W*50/100)) $((H*345/1000)) 1; shot
 taps $((W*39/100)) $((H*94/100)) 75; shot 13-world 1
 say() { adb shell input keyevent 48; sleep 2; adb shell input text "$1"; sleep 1; adb shell input keyevent 66; sleep 5; }
 adb shell input swipe $((W*70/100)) $((H*40/100)) $((W*70/100)) $((H*75/100)) 800; shot 14-ground 4
-taps 707 70 4; shot 15-f3 1
-taps 1820 64 8; shot 16-leave 3
+adb shell input swipe $((W*70/100)) $((H*70/100)) $((W*70/100)) $((H*52/100)) 600; sleep 2
+taps 580 70 4; shot 15-back 1
+taps 580 70 4; shot 16-front 1
 G=$(adb shell "ls -d $D/instances/EnderVisual*" | tr -d '\r')
 adb pull "$G/logs/latest.log" look/latest.log; adb pull "$G/options.txt" look/options.txt; adb pull "$D/latestlog.txt" look/latestlog.txt
 grep -iE "gl4es|ltw|OpenGL|FATAL|AndroidRuntime|nustr|shader" look/all.txt | tail -400 > look/gl.txt; rm -f look/all.txt
