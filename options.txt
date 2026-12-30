@@ -1,0 +1,17 @@
+version:4189
+lang:ru_ru
+renderDistance:5
+simulationDistance:5
+maxFps:60
+graphicsMode:0
+ao:false
+entityShadows:false
+biomeBlendRadius:0
+mipmapLevels:0
+renderClouds:"false"
+particles:1
+menuBackgroundBlurriness:0
+enableVsync:false
+autoJump:true
+onboardAccessibility:false
+skipMultiplayerWarning:true
