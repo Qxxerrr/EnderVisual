@@ -15,12 +15,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: bright, renderer: opengles2, modules: 'fullbright'}
           - {name: aurora, renderer: opengles2, modules: 'peak'}
-          - {name: both, renderer: opengles2, modules: 'peak fullbright'}
-          - {name: season, renderer: opengles2, modules: 'peak season keystrokes ambient'}
-          - {name: ltw, renderer: opengles3_ltw, modules: 'peak fullbright'}
-          - {name: sodium, renderer: opengles3_ltw, modules: 'peak', mods: 'sodium'}
+          - {name: auroraltw, renderer: opengles3_ltw, modules: 'peak'}
+          - {name: sodium, renderer: opengles3_ltw, modules: '', mods: 'sodium'}
+          - {name: many, renderer: opengles2, modules: 'peak hitcolor keystrokes season fullbright'}
+          - {name: nopeak, renderer: opengles2, modules: 'hitcolor keystrokes season ambient fog sky'}
     steps:
       - uses: actions/checkout@v4
         with:
