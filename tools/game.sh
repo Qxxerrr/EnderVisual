@@ -26,7 +26,7 @@ adb logcat -c; adb logcat > look/all.txt &
 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1
 sleep 75
 adb shell am force-stop $P
-adb shell "run-as $P sh -c 'sed -i \"s#</map>#<int name=\\\"resolutionRatio\\\" value=\\\"30\\\" /><string name=\\\"renderer\\\">$EV_RENDERER</string></map>#\" shared_prefs/${P}_preferences.xml; cat shared_prefs/${P}_preferences.xml'" > look/prefs.txt 2>&1
+adb shell "run-as $P sh -c 'sed -i \"s#</map>#<int name=\\\"resolutionRatio\\\" value=\\\"100\\\" /><string name=\\\"renderer\\\">$EV_RENDERER</string></map>#\" shared_prefs/${P}_preferences.xml; cat shared_prefs/${P}_preferences.xml'" > look/prefs.txt 2>&1
 G=$(adb shell "ls -d $D/instances/EnderVisual*" | tr -d '\r')
 adb pull "$G/config/nustr.json" nustr.json
 python3 - <<'PY'
