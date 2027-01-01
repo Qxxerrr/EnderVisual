@@ -1,6 +1,7 @@
 # Новини EnderVisual у Telegram.
 # Кинь у папку telegram фото, відео і news.txt (можна щось одне), і бот викладе це одним постом.
 # До 10 файлів разом: альбом іде за назвами файлів, тому 1.mp4 буде перед 2.jpg.
+# Коли залито нову версію моду і APK зібрався, бот сам пише «Вышло обновление» зі списком змін із endervisual.mrpack.
 # Ключ бота і назва каналу лежать у Settings > Secrets and variables > Actions: TG_TOKEN і TG_CHANNEL.
 name: EnderVisual Telegram
 on:
@@ -9,16 +10,24 @@ on:
     paths: ["telegram/**", ".github/workflows/telegram.yml"]
   # кнопка Run workflow: викласти news.txt, який уже лежить у папці
   workflow_dispatch:
+  workflow_run:
+    workflows: ["EnderVisual APK"]
+    types: [completed]
 permissions:
   contents: read
-concurrency: telegram
 jobs:
   post:
+    # після APK: лише успішна перша збірка нашої гілки, щоб повтор не писав удруге
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.run_attempt == 1)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 0
           filter: blob:none
       - name: Post
@@ -27,7 +36,7 @@ jobs:
           TG_CHANNEL: ${{ secrets.TG_CHANNEL }}
         run: |
           cat > "$RUNNER_TEMP/post.py" <<'PY'
-          import json, mimetypes, os, struct, subprocess, sys, urllib.error, urllib.parse, urllib.request, uuid
+          import hashlib, json, mimetypes, os, struct, subprocess, sys, urllib.error, urllib.parse, urllib.request, uuid, zipfile
 
           def stop(why):
               print("::error::" + " ".join(why.split()))
@@ -38,6 +47,29 @@ jobs:
           if lost:
               stop("Немає секрету " + " і ".join(lost) + ": Settings > Secrets and variables > Actions")
           api = os.environ.get("TG_API", "https://api.telegram.org")
+
+          event = os.environ.get("GITHUB_EVENT_NAME", "")
+
+          def git(*a):
+              return subprocess.run(["git", "-c", "core.quotepath=off", *a], capture_output=True, text=True, check=True).stdout
+
+          def changed(commit, where):
+              """Що додано або змінено саме в цьому завантаженні."""
+              return [n for n in git("diff-tree", "-r", "--root", "--no-commit-id", "--no-renames", "--name-only", "--diff-filter=AM", "-z", commit, "--", where).split("\0") if n]
+
+          update = ""
+          if event == "workflow_run":
+              base = "app_mojo/src/main/assets/endervisual"
+              if not {base + ".mrpack", base + ".txt"} & set(changed("HEAD", "app_mojo/src/main/assets")):
+                  print("Мод у цьому завантаженні не мінявся, писати нічого")
+                  sys.exit()
+              if hashlib.sha1(open(base + ".mrpack", "rb").read()).hexdigest() != open(base + ".txt").read().strip():
+                  print("Файли моду залиті не разом, чекаємо на другий")
+                  sys.exit()
+              about = json.loads(zipfile.ZipFile(base + ".mrpack").read("modrinth.index.json"))
+              update = "🆕 Вышло обновление EnderVisual\n\n" + (about.get("summary") or "Небольшие улучшения и исправления").strip()
+              if about.get("dependencies", {}).get("minecraft"):
+                  update += "\n\nВерсия игры: " + about["dependencies"]["minecraft"]
 
           # приймаємо і @нік, і посилання https://t.me/нік, і номер каналу
           channel = channel.split("t.me/")[-1].split("?")[0].strip("/ ")
@@ -107,14 +139,15 @@ jobs:
                   at = d.find(b"tkhd", at + 4)
               return out
 
-          def git(*a):
-              return subprocess.run(["git", "-c", "core.quotepath=off", *a], capture_output=True, text=True, check=True).stdout
+          if update:
+              send("sendMessage", {"chat_id": channel, "text": update[:4096]})
+              sys.exit()
 
           # беремо лише файли з цього завантаження (за кнопкою: з останнього), стара картинка вдруге не піде
-          button = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+          button = event == "workflow_dispatch"
           commit = git("log", "-1", "--format=%H", "--", "telegram").strip() if button else "HEAD"
-          names = git("diff-tree", "-r", "--root", "--no-commit-id", "--no-renames", "--name-only", "--diff-filter=AM", "-z", commit, "--", "telegram").split("\0") if commit else []
-          new = sorted(n for n in names if n and os.path.exists(n))
+          names = changed(commit, "telegram") if commit else []
+          new = sorted(n for n in names if os.path.exists(n))
           text = ""
           if os.path.exists("telegram/news.txt") and (button or "telegram/news.txt" in new):
               text = open("telegram/news.txt", encoding="utf-8-sig").read().strip()
