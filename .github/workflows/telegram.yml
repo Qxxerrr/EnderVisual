@@ -1,5 +1,6 @@
 # Новини EnderVisual у Telegram.
-# Кинь news.txt (і, якщо треба, картинку або відео) у папку telegram, і бот викладе це в канал.
+# Кинь у папку telegram фото, відео і news.txt (можна щось одне), і бот викладе це одним постом.
+# До 10 файлів разом: альбом іде за назвами файлів, тому 1.mp4 буде перед 2.jpg.
 # Ключ бота і назва каналу лежать у Settings > Secrets and variables > Actions: TG_TOKEN і TG_CHANNEL.
 name: EnderVisual Telegram
 on:
@@ -18,14 +19,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
+          filter: blob:none
       - name: Post
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHANNEL: ${{ secrets.TG_CHANNEL }}
         run: |
           cat > "$RUNNER_TEMP/post.py" <<'PY'
-          import json, mimetypes, os, subprocess, sys, urllib.error, urllib.parse, urllib.request, uuid
+          import json, mimetypes, os, struct, subprocess, sys, urllib.error, urllib.parse, urllib.request, uuid
 
           def stop(why):
               print("::error::" + " ".join(why.split()))
@@ -65,20 +67,19 @@ jobs:
           if isinstance(role, str) or role["status"] != "administrator" or not role.get("can_post_messages"):
               stop("Канал знайдено, але бот у ньому не адмін із правом публікувати")
 
-          def send(method, fields, media=None):
+          def send(method, fields, files=()):
               line, body = uuid.uuid4().hex, b""
               for k, v in fields.items():
                   body += f'--{line}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
-              if media:
-                  kind, path = media
+              for field, path in files:
                   mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
-                  ext = os.path.splitext(path)[1]
-                  body += f'--{line}\r\nContent-Disposition: form-data; name="{kind}"; filename="news{ext}"\r\nContent-Type: {mime}\r\n\r\n'.encode()
+                  ext = os.path.splitext(path)[1].lower()
+                  body += f'--{line}\r\nContent-Disposition: form-data; name="{field}"; filename="{field}{ext}"\r\nContent-Type: {mime}\r\n\r\n'.encode()
                   body += open(path, "rb").read() + b"\r\n"
               body += f"--{line}--\r\n".encode()
               r = urllib.request.Request(f"{api}/bot{token}/{method}", body, {"Content-Type": "multipart/form-data; boundary=" + line})
               try:
-                  with urllib.request.urlopen(r, timeout=120) as a:
+                  with urllib.request.urlopen(r, timeout=240) as a:
                       print(method, "ok", json.load(a)["ok"])
               except urllib.error.HTTPError as e:
                   # адресу з ключем не друкуємо, тільки пояснення Telegram
@@ -86,34 +87,67 @@ jobs:
               except urllib.error.URLError as e:
                   stop(f"Telegram не відповів: {e.reason}")
 
-          # беремо лише те, що змінилося в цьому завантаженні: стара картинка вдруге не піде
-          names = subprocess.run(["git", "-c", "core.quotepath=off", "diff", "--name-only", "--diff-filter=AMR", "-z", "HEAD~1", "HEAD", "--", "telegram"],
-                                 capture_output=True, text=True, check=True).stdout.split("\0")
-          new = [n for n in names if n]
-          if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and os.path.exists("telegram/news.txt"):
-              new = ["telegram/news.txt"]
+          def size(path):
+              """Розміри й тривалість відео: без них Telegram часом показує його квадратом."""
+              d = open(path, "rb").read()
+              out = {"supports_streaming": True}
+              at = d.find(b"mvhd")
+              if at > 0:
+                  long = d[at + 4] == 1
+                  scale, length = struct.unpack(">IQ" if long else ">II", d[at + (24 if long else 16):at + (36 if long else 24)])
+                  if scale:
+                      out["duration"] = max(1, round(length / scale))
+              at = d.find(b"tkhd")
+              while at > 0:
+                  end = at - 4 + struct.unpack(">I", d[at - 4:at])[0]
+                  w, h = struct.unpack(">II", d[end - 8:end])
+                  if w and h:
+                      out["width"], out["height"] = w >> 16, h >> 16
+                      break
+                  at = d.find(b"tkhd", at + 4)
+              return out
+
+          def git(*a):
+              return subprocess.run(["git", "-c", "core.quotepath=off", *a], capture_output=True, text=True, check=True).stdout
+
+          # беремо лише файли з цього завантаження (за кнопкою: з останнього), стара картинка вдруге не піде
+          button = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+          commit = git("log", "-1", "--format=%H", "--", "telegram").strip() if button else "HEAD"
+          names = git("diff-tree", "-r", "--root", "--no-commit-id", "--no-renames", "--name-only", "--diff-filter=AM", "-z", commit, "--", "telegram").split("\0") if commit else []
+          new = sorted(n for n in names if n and os.path.exists(n))
           text = ""
-          if "telegram/news.txt" in new:
+          if os.path.exists("telegram/news.txt") and (button or "telegram/news.txt" in new):
               text = open("telegram/news.txt", encoding="utf-8-sig").read().strip()
-          photo = next((n for n in new if n.lower().endswith((".jpg", ".jpeg", ".png"))), None)
-          video = next((n for n in new if n.lower().endswith(".mp4")), None)
-          media = ("video", video) if video else ("photo", photo) if photo else None
+          kinds = {".jpg": "photo", ".jpeg": "photo", ".png": "photo", ".webp": "photo", ".mp4": "video"}
+          media = [(kinds[os.path.splitext(n)[1].lower()], n) for n in new if os.path.splitext(n)[1].lower() in kinds]
+          other = [n for n in new if n != "telegram/news.txt" and os.path.splitext(n)[1].lower() not in kinds]
+          if other:
+              stop("Не вмію викладати " + ", ".join(os.path.basename(n) for n in other) + ": підходять jpg, png, webp і mp4")
           if not text and not media:
               print("::notice::Бот і канал підключені правильно. Нового поста в цьому завантаженні немає")
               sys.exit()
           if len(text) > 4096:
               stop("Текст довший за 4096 знаків, Telegram такий не прийме")
-          if media and os.path.getsize(media[1]) > (50 if video else 10) * 1000 * 1000:
-              stop("Файл завеликий: фото до 10 МБ, відео до 50 МБ")
-          short = len(text) <= 1024
-          if media:
-              fields = {"chat_id": channel}
-              if text and short:
-                  fields["caption"] = text
-              if video:
-                  fields["supports_streaming"] = "true"
-              send("sendVideo" if video else "sendPhoto", fields, media)
-          if text and not (media and short):
+          if len(media) > 10:
+              stop("За раз можна до 10 фото і відео")
+          for kind, n in media:
+              if os.path.getsize(n) > (50 if kind == "video" else 10) * 1000 * 1000:
+                  stop(os.path.basename(n) + " завеликий: фото до 10 МБ, відео до 50 МБ")
+          if sum(os.path.getsize(n) for _, n in media) > 49 * 1000 * 1000:
+              stop("Усі файли разом мають бути до 49 МБ")
+          under = text if media and len(text) <= 1024 else ""
+          if len(media) == 1:
+              kind, n = media[0]
+              fields = {"chat_id": channel, **({"caption": under} if under else {})}
+              if kind == "video":
+                  fields.update({k: str(v).lower() for k, v in size(n).items()})
+              send("sendVideo" if kind == "video" else "sendPhoto", fields, [(kind, n)])
+          elif media:
+              album = [{"type": kind, "media": f"attach://file{i}", **(size(n) if kind == "video" else {})} for i, (kind, n) in enumerate(media)]
+              if under:
+                  album[0]["caption"] = under
+              send("sendMediaGroup", {"chat_id": channel, "media": json.dumps(album, ensure_ascii=False)}, [(f"file{i}", n) for i, (_, n) in enumerate(media)])
+          if text and not under:
               send("sendMessage", {"chat_id": channel, "text": text})
           PY
           python3 "$RUNNER_TEMP/post.py"
