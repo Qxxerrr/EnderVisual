@@ -1,0 +1,13 @@
+{
+  "name": "modul-keys",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": {
+    "bindings": {
+      "BOT_TOKEN": { "description": "Токен бота з @BotFather. Нікому його не показуй." },
+      "DB": { "description": "База, де лежать ключі. Створиться сама." }
+    }
+  }
+}
