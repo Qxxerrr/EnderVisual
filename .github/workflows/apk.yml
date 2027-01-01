@@ -31,6 +31,36 @@ jobs:
         run: |
           curl -fsSL --retry 5 https://meta.fabricmc.net/v2/versions/loader/1.21.4/0.16.10/profile/json -o app_mojo/src/main/assets/fabric.json
           python3 -c "import json;print(json.load(open('app_mojo/src/main/assets/fabric.json'))['id'])"
+      # Назва й логотип ModulVisual: підставляються перед збіркою.
+      # Внутрішні адреси (ua.endervisual, endervisual.mrpack) старі навмисно: так застосунок оновиться поверх і світи залишаться.
+      - name: ModulVisual
+        shell: python
+        run: |
+          import base64, glob, os
+          R = "app_mojo/src/main/"
+          for p in glob.glob(R + "res/values*/*.xml") + glob.glob(R + "res/layout*/*.xml"):
+              s = open(p, encoding="utf-8").read()
+              if "EnderVisual" in s:
+                  open(p, "w", encoding="utf-8").write(s.replace("EnderVisual", "ModulVisual"))
+          WINGS = "M2.2 3.36L6.405 6.84L8 10.32L9.595 6.84L13.8 3.36L12.785 5.97L12.785 9.45L11.335 10.9L11.335 7.71L10.03 9.16L8 12.64L5.97 9.16L4.665 7.71L4.665 10.9L3.215 9.45L3.215 5.97z"
+          X = '<?xml version="1.0" encoding="utf-8"?>\n'
+          A = 'xmlns:android="http://schemas.android.com/apk/res/android"'
+          def vector(name, side, box, body):
+              with open(R + f"res/drawable/{name}.xml", "w") as f:
+                  f.write(X + f'<vector {A} android:width="{side}dp" android:height="{side}dp" android:viewportWidth="{box}" android:viewportHeight="{box}">{body}</vector>')
+          white = f'<path android:fillColor="#FFFFFF" android:pathData="{WINGS}"/>'
+          vector("ic_modul", 108, 108, f'<group android:translateX="18" android:translateY="18" android:scaleX="4.5" android:scaleY="4.5">{white}</group>')
+          for p in glob.glob(R + "res/drawable*/ev_logo.*"):
+              os.remove(p)
+          vector("ev_logo", 64, 16, '<path android:fillColor="#000000" android:strokeColor="#3A3A3A" android:strokeWidth="0.25" android:pathData="M3.9 0.2H12.1A3.7 3.7 0 0 1 15.8 3.9V12.1A3.7 3.7 0 0 1 12.1 15.8H3.9A3.7 3.7 0 0 1 0.2 12.1V3.9A3.7 3.7 0 0 1 3.9 0.2z"/>' + white)
+          for n in ("ic_launcher", "ic_launcher_round"):
+              with open(R + f"res/mipmap-anydpi-v26/{n}.xml", "w") as f:
+                  f.write(X + f'<adaptive-icon {A}><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@drawable/ic_modul"/></adaptive-icon>')
+          with open(R + "res/values/ic_launcher_background.xml", "w") as f:
+              f.write(X + '<resources><color name="ic_launcher_background">#000000</color></resources>')
+          with open(R + "assets/ender.png", "wb") as f:
+              f.write(base64.b64decode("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"))
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -44,9 +74,9 @@ jobs:
         run: gradle :app_mojo:assembleFullDebug --stacktrace
 
       - name: One APK
-        run: mkdir -p out && cp app_mojo/build/outputs/apk/full/debug/*.apk out/EnderVisual.apk
+        run: mkdir -p out && cp app_mojo/build/outputs/apk/full/debug/*.apk out/ModulVisual.apk
       - uses: actions/upload-artifact@v7
         with:
-          path: out/EnderVisual.apk
+          path: out/ModulVisual.apk
           archive: false
           if-no-files-found: error

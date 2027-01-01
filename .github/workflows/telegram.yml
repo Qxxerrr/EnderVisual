@@ -1,4 +1,4 @@
-# Новини EnderVisual у Telegram.
+# Новини ModulVisual у Telegram.
 # Кинь у папку telegram фото, відео і news.txt (можна щось одне), і бот викладе це одним постом.
 # До 10 файлів разом: альбом іде за назвами файлів, тому 1.mp4 буде перед 2.jpg.
 # Коли залито нову версію моду і APK зібрався, бот сам пише «Вышло обновление»:
@@ -76,7 +76,7 @@ jobs:
                   with open(path, "wb") as f:
                       f.write(pack.read(n))
                   shown.append((kinds[ext], path))
-              update = "🆕 Вышло обновление EnderVisual\n\n" + (about.get("summary") or "Небольшие улучшения и исправления").strip()
+              update = "🆕 Вышло обновление ModulVisual\n\n" + (about.get("summary") or "Небольшие улучшения и исправления").strip()
               if about.get("dependencies", {}).get("minecraft"):
                   update += "\n\nВерсия игры: " + about["dependencies"]["minecraft"]
 
