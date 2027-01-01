@@ -1,7 +1,8 @@
 # Новини EnderVisual у Telegram.
 # Кинь у папку telegram фото, відео і news.txt (можна щось одне), і бот викладе це одним постом.
 # До 10 файлів разом: альбом іде за назвами файлів, тому 1.mp4 буде перед 2.jpg.
-# Коли залито нову версію моду і APK зібрався, бот сам пише «Вышло обновление» зі списком змін із endervisual.mrpack.
+# Коли залито нову версію моду і APK зібрався, бот сам пише «Вышло обновление»:
+# список змін і картинки (папка news) лежать усередині endervisual.mrpack, заливати їх окремо не треба.
 # Ключ бота і назва каналу лежать у Settings > Secrets and variables > Actions: TG_TOKEN і TG_CHANNEL.
 name: EnderVisual Telegram
 on:
@@ -57,7 +58,8 @@ jobs:
               """Що додано або змінено саме в цьому завантаженні."""
               return [n for n in git("diff-tree", "-r", "--root", "--no-commit-id", "--no-renames", "--name-only", "--diff-filter=AM", "-z", commit, "--", where).split("\0") if n]
 
-          update = ""
+          kinds = {".jpg": "photo", ".jpeg": "photo", ".png": "photo", ".webp": "photo", ".mp4": "video"}
+          update, shown = "", []
           if event == "workflow_run":
               base = "app_mojo/src/main/assets/endervisual"
               if not {base + ".mrpack", base + ".txt"} & set(changed("HEAD", "app_mojo/src/main/assets")):
@@ -66,7 +68,14 @@ jobs:
               if hashlib.sha1(open(base + ".mrpack", "rb").read()).hexdigest() != open(base + ".txt").read().strip():
                   print("Файли моду залиті не разом, чекаємо на другий")
                   sys.exit()
-              about = json.loads(zipfile.ZipFile(base + ".mrpack").read("modrinth.index.json"))
+              pack = zipfile.ZipFile(base + ".mrpack")
+              about = json.loads(pack.read("modrinth.index.json"))
+              for i, n in enumerate(sorted(n for n in pack.namelist() if n.startswith("news/") and os.path.splitext(n)[1].lower() in kinds)):
+                  ext = os.path.splitext(n)[1].lower()
+                  path = os.path.join(os.environ["RUNNER_TEMP"], f"shown{i}{ext}")
+                  with open(path, "wb") as f:
+                      f.write(pack.read(n))
+                  shown.append((kinds[ext], path))
               update = "🆕 Вышло обновление EnderVisual\n\n" + (about.get("summary") or "Небольшие улучшения и исправления").strip()
               if about.get("dependencies", {}).get("minecraft"):
                   update += "\n\nВерсия игры: " + about["dependencies"]["minecraft"]
@@ -139,10 +148,6 @@ jobs:
                   at = d.find(b"tkhd", at + 4)
               return out
 
-          if update:
-              send("sendMessage", {"chat_id": channel, "text": update[:4096]})
-              sys.exit()
-
           # беремо лише файли з цього завантаження (за кнопкою: з останнього), стара картинка вдруге не піде
           button = event == "workflow_dispatch"
           commit = git("log", "-1", "--format=%H", "--", "telegram").strip() if button else "HEAD"
@@ -151,9 +156,10 @@ jobs:
           text = ""
           if os.path.exists("telegram/news.txt") and (button or "telegram/news.txt" in new):
               text = open("telegram/news.txt", encoding="utf-8-sig").read().strip()
-          kinds = {".jpg": "photo", ".jpeg": "photo", ".png": "photo", ".webp": "photo", ".mp4": "video"}
           media = [(kinds[os.path.splitext(n)[1].lower()], n) for n in new if os.path.splitext(n)[1].lower() in kinds]
           other = [n for n in new if n != "telegram/news.txt" and os.path.splitext(n)[1].lower() not in kinds]
+          if update:
+              text, media, other = update[:4096], shown, []
           if other:
               stop("Не вмію викладати " + ", ".join(os.path.basename(n) for n in other) + ": підходять jpg, png, webp і mp4")
           if not text and not media:
